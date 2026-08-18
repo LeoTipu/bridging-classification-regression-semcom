@@ -42,8 +42,8 @@ configs/
 ## Setup
 
 ```bash
-git clone <this-repo-url>
-cd CMT-SemCom
+git clone https://github.com/LeoTipu/bridging-classification-regression-semcom.git
+cd bridging-classification-regression-semcom
 pip install -r requirements.txt
 ```
 
