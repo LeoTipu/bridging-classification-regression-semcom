@@ -1,0 +1,17 @@
+# configs/paths.yaml
+#
+# Central location for all dataset paths used across the project.
+# Point `data_root` at wherever you've placed the Cityscapes dataset
+# after following the setup steps in README.md -> "Data setup".
+#
+# Nothing in this file is a real dataset path by default - it is safe
+# to commit to version control.
+
+data_root: "./data/nyu_data/data"
+
+train_img:   "${data_root}/cityrgb/train"
+val_img:     "${data_root}/cityrgb/val"
+train_seg:   "${data_root}/Cityfine/train"
+val_seg:     "${data_root}/Cityfine/val"
+train_depth: "${data_root}/disparity/train"
+val_depth:   "${data_root}/disparity/val"

@@ -1,0 +1,25 @@
+# Datasets - never commit, see README "Data setup"
+data/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Model artifacts / training outputs
+checkpoints/
+*.h5
+*.ckpt
+*.weights
+logs/
+runs/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
