@@ -8,9 +8,9 @@ Communication and Information Technology (July 2026).
 
 CMT-SemCom is a multi-task deep learning framework for semantic
 communication that jointly performs:
-- **Semantic segmentation** (5 classes)
-- **Depth estimation**
-- **Binary building segmentation**
+- **Task 1: Semantic segmentation** (5 classes)
+- **Task 2: Depth estimation**
+- **Task 3: Binary building segmentation**
 
 over a simulated AWGN channel, trained and evaluated on the Cityscapes
 dataset using TensorFlow/Keras. The thesis compares several architecture
