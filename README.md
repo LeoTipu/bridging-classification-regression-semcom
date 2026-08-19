@@ -148,10 +148,10 @@ no need to edit the scripts themselves.
 ## Results
 
 **CMT-SemCom vs. single-task baselines**
-![CMT-SemCom vs single-task baselines](figures/single_vs_cmtsemcom.png)
+![CMT-SemCom vs single-task baselines](figures/single_vs_cmtsemcom.jpg)
 
 **CMT-SemCom vs. digital task-agnostic benchmark**
-![CMT-SemCom vs digital JPEG-LDPC-QAM benchmark](figures/digital_benchmark_vs_cmtsemcom.png)
+![CMT-SemCom vs digital JPEG-LDPC-QAM benchmark](figures/digital_benchmark_vs_cmtsemcom.jpg)
 
 ## Citation
 
