@@ -13,6 +13,7 @@ env/
 
 # Model artifacts / training outputs
 checkpoints/
+models/
 *.h5
 *.ckpt
 *.weights

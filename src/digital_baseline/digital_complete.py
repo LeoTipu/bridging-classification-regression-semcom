@@ -52,9 +52,6 @@ LDPC_SEED = 1234
 # PATHS
 # ─────────────────────────────────────────────
 
-# Saved multi-task semantic model evaluated with reconstructed RGB images.
-MODEL_PATH = "multi_2block_channel_1024_TN0.keras"
-
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "utils"))
 from paths import load_paths
@@ -63,6 +60,10 @@ _paths = load_paths()
 PATH_VAL_IMG = _paths["val_img"]
 PATH_SEG_VAL_LBL = _paths["val_seg"]
 PATH_DEP_VAL_LBL = _paths["val_depth"]
+
+# Saved multi-task semantic model evaluated with reconstructed RGB images.
+# Produced by src/digital_baseline/train_channel1024_model.py
+MODEL_PATH = _paths["saved_model_path"]
 
 
 OUTPUT_DIR = "results_ldpc_adaptive"

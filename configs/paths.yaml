@@ -15,3 +15,8 @@ train_seg:   "${data_root}/Cityfine/train"
 val_seg:     "${data_root}/Cityfine/val"
 train_depth: "${data_root}/disparity/train"
 val_depth:   "${data_root}/disparity/val"
+
+# Path where the trained CMT-SemCom checkpoint is saved / loaded from.
+# Used by src/cmt_semcom/train.py (saves) and
+# src/digital_baseline/digital_complete.py (loads for comparison).
+saved_model_path: "./models/multi_2block_channel_1024_TN0.keras"
