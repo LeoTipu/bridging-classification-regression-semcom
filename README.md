@@ -6,37 +6,71 @@ Communication and Information Technology (July 2026).
 
 ## Overview
 
-CMT-SemCom is a multi-task deep learning framework for semantic
-communication that jointly performs:
-- **Task 1: Semantic segmentation** (5 classes)
-- **Task 2: Depth estimation**
-- **Task 3: Binary building segmentation**
+Existing semantic communication frameworks that jointly process multiple
+tasks (CMT-SemCom) have so far been limited to classification-only tasks,
+evaluated on simple datasets like MNIST. This thesis extends CMT-SemCom to
+**unify classification and regression** in a single cooperative multi-task
+framework, and evaluates it on a real-world, complex dataset.
 
-over a simulated AWGN channel, trained and evaluated on the Cityscapes
-dataset using TensorFlow/Keras. The thesis compares several architecture
-variants (Broadcast, Channel-Aware, Split Structure) against single-task
-baselines and a classical JPEG + LDPC + QAM digital communication pipeline.
+CMT-SemCom jointly performs three tasks over a simulated AWGN channel:
+
+- **Task 1 — Multi-class semantic segmentation** (classification): assigns
+  one of 5 classes (road, sidewalk, building, car, otherwise) to each pixel
+- **Task 2 — Depth estimation** (regression): predicts a continuous depth
+  value per pixel
+- **Task 3 — Binary building segmentation** (classification): pixel-wise
+  building / not-building labeling
+
+trained and evaluated on the [Cityscapes dataset](https://www.cityscapes-dataset.com/)
+(2,975 training / 500 validation images), using TensorFlow/Keras.
+
+**Architecture.** A shared Common Unit (CU) extracts a joint semantic
+representation, and task-specific Specific Units (SUs) handle joint
+semantic-channel coding per task. Five CU/SU configurations were analyzed
+to study the trade-off between shared representation learning and
+task-specific processing; **CMT-CU5/SU4 achieved the best overall
+performance** across all three tasks.
+
+**Training objective.** A unified information-theoretic objective combines
+cross-entropy loss (classification tasks) and MSE loss (regression task),
+derived from the negative log-likelihood of categorical, Bernoulli, and
+fixed-variance Gaussian decoders respectively.
+
+**Benchmarks.** CMT-SemCom is compared against:
+- Three single-task semantic communication baselines (matched encoder
+  parameter budget, identical decoder per task)
+- A classical digital task-agnostic communication pipeline
+  (JPEG compression + LDPC channel coding + QAM modulation)
+
+**Result.** CMT-SemCom outperformed the single-task baselines and
+significantly outperformed the digital task-agnostic benchmark,
+particularly at low SNR.
 
 ## Repository structure
 
 ```
 src/
-├── cmt_semcom/          # Main proposed CMT-SemCom model (training + eval)
+├── cmt_semcom/                    # Main proposed CMT-SemCom model (training + eval)
 │   └── train.py
-├── baselines/           # Multi-task-without-SU and single-task baselines
+├── baselines/                     # Multi-task-without-SU and single-task baselines
 │   ├── mt_without_su.py
 │   ├── st_segmentation.py
 │   ├── st_binary_segmentation.py
 │   └── st_depth.py
-├── digital_baseline/    # Classical JPEG-LDPC-QAM digital comparison
+├── digital_baseline/              # Classical JPEG-LDPC-QAM digital comparison
 │   ├── digital_complete.py
 │   ├── feasibility_jpeg.py
-│   └── feasibility_ldpc.py
+│   ├── feasibility_ldpc.py
+│   └── train_channel1024_model.py # Trains the SU_DIM=1024, 0dB-trained
+│                                   # model used as the semantic-comm
+│                                   # reference point in digital_complete.py
 └── utils/
-    └── paths.py         # Loads dataset paths from configs/paths.yaml
+    └── paths.py                   # Loads dataset/model paths from configs/paths.yaml
 
 configs/
-└── paths.yaml           # Central dataset path configuration
+└── paths.yaml                     # Central dataset + saved-model path configuration
+
+figures/                           # Result plots referenced in the Results section below
 ```
 
 ## Setup
@@ -97,12 +131,13 @@ data_root: "./data/nyu_data/data"
 Each script can be run directly once the dataset is in place:
 
 ```bash
-python src/cmt_semcom/train.py              # main proposed model
-python src/baselines/mt_without_su.py        # multi-task ablation
-python src/baselines/st_segmentation.py      # single-task: segmentation
+python src/cmt_semcom/train.py                        # main proposed model
+python src/baselines/mt_without_su.py                  # multi-task ablation
+python src/baselines/st_segmentation.py                # single-task: segmentation
 python src/baselines/st_binary_segmentation.py
 python src/baselines/st_depth.py
-python src/digital_baseline/digital_complete.py   # JPEG-LDPC-QAM baseline
+python src/digital_baseline/train_channel1024_model.py # trains model for digital baseline comparison
+python src/digital_baseline/digital_complete.py        # JPEG-LDPC-QAM baseline
 python src/digital_baseline/feasibility_jpeg.py
 python src/digital_baseline/feasibility_ldpc.py
 ```
@@ -112,8 +147,11 @@ no need to edit the scripts themselves.
 
 ## Results
 
-_(Add a summary table or SNR-sweep plot here, e.g. exported from your
-thesis's TikZ figures as a PNG in `figures/`.)_
+**CMT-SemCom vs. single-task baselines**
+![CMT-SemCom vs single-task baselines](figures/single_vs_cmtsemcom.png)
+
+**CMT-SemCom vs. digital task-agnostic benchmark**
+![CMT-SemCom vs digital JPEG-LDPC-QAM benchmark](figures/digital_benchmark_vs_cmtsemcom.png)
 
 ## Citation
 
